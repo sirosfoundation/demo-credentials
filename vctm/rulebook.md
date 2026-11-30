@@ -13,13 +13,13 @@ for testing and development purposes.
 | Diploma | Substantial | cnf |
 | EBWOID (WE BUILD ds001) | High | Key |
 | EHIC | High | cnf |
-| eInvoice (WE BUILD rb-eInvoice) | High | cnf |
-| eReceipt (WE BUILD rb-e-receipt) | High | cnf |
+| eInvoice (WE BUILD rb-eInvoice) | High | Key |
+| eReceipt (WE BUILD rb-e-receipt) | High | Key |
 | PID (ARF 1.5) | High | cnf |
 | PID (Rulebook 1.5) | High | cnf |
 | Student ID | Basic | Key |
 | TaxID (WE BUILD rb-taxid) | Substantial | cnf |
-| VAT ID (WE BUILD rb-vat-id) | High | cnf |
+| VAT ID (WE BUILD rb-vat-id) | High | Key |
 
 ## Issuance Policy
 
