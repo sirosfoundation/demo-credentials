@@ -11,10 +11,8 @@ for testing and development purposes.
 |---|---|---|
 | Demo 1 | Low | cnf |
 | Diploma | Substantial | cnf |
-| EBWOID (WE BUILD ds001) | High | Key |
 | EHIC | High | cnf |
 | eInvoice (WE BUILD rb-eInvoice) | High | Key |
-| eReceipt (WE BUILD rb-e-receipt) | High | Key |
 | PID (ARF 1.5) | High | cnf |
 | PID (Rulebook 1.5) | High | cnf |
 | Student ID | Basic | Key |

@@ -6,7 +6,7 @@
 #   attestation_los: rb-vat-id states no level of assurance. The attestation
 #   is issued by a tax administration acting as the authentic source, which
 #   puts it on the same footing as the other register-sourced credentials
-#   published here (PID, EHIC, Siros ID, EBWOID).
+#   published here (PID, EHIC, Siros ID).
 #
 #   binding_type: the schema requires cnf, which is key binding - "key" is
 #   TS11's name for the category, cnf the claim that carries it. Note this
