@@ -27,10 +27,12 @@ Three things the schemas cannot tell us are supplied here:
 in sirosfoundation/registry-cli#62, so the chart and the registry agree on what
 a template may address.
 
-Not covered: EBWOID, whose every claim is `sd: never` by an integrity rule
-the schema cannot express and whose claim set comes from the rulebook's own
-encoding table (vctm/ebwoid.vctm.json, hand-written); and EUCC, still
-hand-maintained in sirosfoundation/siros-id-stack#28.
+Not covered: EBWOID and eReceipt, which registry.siros.org already publishes
+from the catalogue itself; a second document with the same `vct` makes them
+unresolvable by `vct` (sirosfoundation/registry.siros.org#32). Their
+disclosure rules belong in the registry's per-credential overrides
+(sirosfoundation/registry.siros.org#31). EUCC is still hand-maintained in
+sirosfoundation/siros-id-stack#28.
 
 Usage:  ./make_webuild_vctms.py            # fetch the schemas from the catalogue
         ./make_webuild_vctms.py <dir>      # read <name>-sd-jwt.json from <dir>
@@ -267,57 +269,6 @@ CREDENTIALS = {
             "InvoiceCurrencyCode": "allowed",
             "taxSubtotal": "allowed",
             "evidenceReferences": "allowed",
-        },
-    ),
-    # --------------------------------------------------------- eReceipt
-    "ereceipt": dict(
-        schema="e-receipt",
-        display_name="eReceipt",
-        display_description=(
-            "A till receipt issued by a merchant after a payment, "
-            "presentable to an expense system, accounting tool or tax "
-            "authority."),
-        background="#0C4A6E",
-        labels={
-            "receipt_number": "Receipt number",
-            "original_receipt_number": "Original receipt number",
-            "receipt_timestamp": "Date and time",
-            "type": "Receipt type",
-            "currency_iso_code": "Currency",
-            "total_price_inc_vat": "Total including VAT",
-            "total_price_exc_vat": "Total excluding VAT",
-            "total_vat_amount": "VAT amount",
-            "merchant": "Merchant",
-            "products": "Line items",
-            "vats": "VAT breakdown",
-            "payments": "Payments",
-            "verifications": "Technical proof",
-            "journey": "Journey",
-            "attachments": "Attachments",
-            "free_text": "Note",
-            "custom_attributes": "Custom attributes",
-            "attestation_legal_category": "Attestation category",
-            "cryptographically_bound_to": "Cryptographically bound to",
-        },
-        # rb-e-receipt section 3, the Disclosable column.
-        disclosure={
-            "attestation_legal_category": "never",
-            "verifications": "never",
-            "type": "always",
-            "receipt_number": "always",
-            "receipt_timestamp": "always",
-            "currency_iso_code": "always",
-            "total_price_exc_vat": "always",
-            "total_vat_amount": "always",
-            "total_price_inc_vat": "always",
-            "products": "always",
-            "vats": "always",
-            "payments": "always",
-            "merchant": "allowed",
-            "journey": "allowed",
-            "free_text": "allowed",
-            "custom_attributes": "allowed",
-            "original_receipt_number": "allowed",
         },
     ),
 }
