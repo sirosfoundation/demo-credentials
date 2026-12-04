@@ -1,0 +1,28 @@
+# Schema metadata for einvoice (WE BUILD eInvoice Attestation, rb-eInvoice)
+#
+#   attestation_los: rb-eInvoice states no level of assurance. An eInvoice is
+#   issued by the Seller's own Business Wallet rather than by a notified
+#   authentic source, which is a weaker footing than the register-sourced
+#   credentials here - but the issuer is itself identified by an EBWOID, so
+#   this follows that chain rather than the invoice's own content. It is the
+#   value most worth revisiting once PA4 settles who issues an eInvoice;
+#   sirosfoundation/siros-id-stack#29 tracks that this demo issues it from a
+#   datastore instead.
+#
+#   binding_type: the schema's cnf claim carries holder key-binding
+#   confirmation, proof of possession by the Supplier's EBW - "key" in TS11's
+#   vocabulary, cnf being the claim that carries it.
+#
+# Both values are written in TS11's own vocabulary (section 4.3.1:
+# attestationLoS is one of iso_18045_{high,moderate,enhanced-basic,basic},
+# bindingType one of claim|key|biometric|none). registry-cli also accepts
+# "high" and "cnf" and normalises them, but that mapping is legacy by its own
+# naming, and spelling the normative value here is what the file is read for.
+attestation_los: iso_18045_high
+binding_type: key
+
+# The rulebook's own version history. eInvoice-sd-jwt.json carries no
+# "version" field.
+version: "1.1"
+
+rulebook_uri: https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-eInvoice
