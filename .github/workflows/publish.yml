@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - 'vctm/**'
+      - 'vctm-verbatim/**'
 
 permissions:
   contents: write
@@ -38,6 +39,12 @@ jobs:
           # the registry. They carry no remote image references, so they do
           # not need the --inline-images pass either.
           cp -v vctm/*.mdoc.json ./dist/ 2>/dev/null || true
+          # Type metadata in vctm-verbatim/ is published byte for byte.
+          # mtcvctm v1.8.0 (archived) reads each document into a fixed struct
+          # and drops every member it has no field for, including the EC TS12
+          # "category" and "transaction_data_types" the SCA types need. Keep
+          # these files out of vctm/ so publish-vctm never rewrites them.
+          cp -v vctm-verbatim/*.vctm.json vctm-verbatim/*.schema-meta.yaml ./dist/
 
       - name: Publish VCTM files to vctm branch
         run: mtcvctm publish-vctm --input ./vctm --output ./dist --github-action --vctm-branch vctm --inline-images

@@ -1,0 +1,112 @@
+{
+  "vct": "https://sirosid-gdc-siros-issuer.fly.dev/credentials/sca/card/1.0",
+  "name": "SIROS gdc SCA-Card (DPC)",
+  "description": "Resolved SD-JWT VC claim set for the WE BUILD SCA-Card (DPC) attestation, representing a digitised payment card. Derived from the EMVCo Digital Payment Credential card credential schema (com.emvco.dpc.card) with WE BUILD adaptations: URL-based VCT, attestation_legal_category, conditional nbf. The payload is open (additionalProperties true) because issued credentials also carry vct#integrity, extends and extends#integrity.",
+  "extends": "https://webuildconsortium.eu/sca/sca-card-dpc/1.0",
+  "category": "urn:eu:europa:ec:eudi:sua:sca",
+  "display": [
+    {
+      "locale": "en",
+      "name": "SIROS gdc SCA-Card (DPC)"
+    }
+  ],
+  "claims": [
+    {
+      "path": [
+        "network"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Network"
+        }
+      ],
+      "mandatory": true
+    },
+    {
+      "path": [
+        "card_id"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Card Id"
+        }
+      ]
+    },
+    {
+      "path": [
+        "attestation_legal_category"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Attestation Legal Category"
+        }
+      ],
+      "mandatory": true
+    },
+    {
+      "path": [
+        "credential_id"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Credential Id"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "transaction_data_types": {
+    "urn:eudi:sca:payment:1": {
+      "schema_uri": "urn:eudi:sca:payment:1",
+      "claims": [
+        {
+          "path": [
+            "payload",
+            "amount"
+          ],
+          "visualisation": 1,
+          "display": [
+            {
+              "lang": "en-GB",
+              "label": "Amount",
+              "description": "Amount of the payment"
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "payee",
+            "name"
+          ],
+          "visualisation": 1,
+          "display": [
+            {
+              "lang": "en-GB",
+              "label": "Payee",
+              "description": "Recipient of the payment"
+            }
+          ]
+        }
+      ],
+      "ui_labels": {
+        "affirmative_action_label": [
+          {
+            "lang": "en",
+            "value": "Confirm Payment"
+          }
+        ],
+        "denial_action_label": [
+          {
+            "lang": "en",
+            "value": "Cancel Payment"
+          }
+        ]
+      }
+    }
+  }
+}

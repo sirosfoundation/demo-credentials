@@ -1,0 +1,204 @@
+{
+  "vct": "https://sirosid-gdc-siros-issuer.fly.dev/credentials/sca/iban/1.0",
+  "name": "SIROS gdc SCA-IBAN",
+  "description": "SCA-IBAN is a simple attestation type with only top-level attributes, some of which are selectively disclosable. It is designed to support various use cases in Banking, most importantly SCA in Open Banking for both ASPSP and PISP-captured scenarios. In addition, SCA-IBAN is designed to support authentication and user confirmation in banking applications.",
+  "extends": "https://webuildconsortium.eu/sca/sca-iban/1.0",
+  "category": "urn:eu:europa:ec:eudi:sua:sca",
+  "display": [
+    {
+      "locale": "en",
+      "name": "SIROS gdc SCA-IBAN"
+    }
+  ],
+  "claims": [
+    {
+      "path": [
+        "masked_iban"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Masked Iban"
+        }
+      ],
+      "description": "Masked IBAN where first 4 and last 4 characters are unmasked",
+      "mandatory": true,
+      "sd": "always"
+    },
+    {
+      "path": [
+        "iban"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Iban"
+        }
+      ],
+      "description": "Full IBAN number",
+      "sd": "always"
+    },
+    {
+      "path": [
+        "national_bank_code"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "National Bank Code"
+        }
+      ],
+      "description": "National bank code",
+      "sd": "always"
+    },
+    {
+      "path": [
+        "bic"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Bic"
+        }
+      ],
+      "description": "BIC of bank",
+      "sd": "always"
+    },
+    {
+      "path": [
+        "scheme_identifier"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Scheme Identifier"
+        }
+      ],
+      "description": "Proprietary scheme identifier for routing purposes. May be multivalued.",
+      "sd": "always"
+    },
+    {
+      "path": [
+        "display_name"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Display Name"
+        }
+      ],
+      "description": "Friendly name of account for display/distinguishing purposes",
+      "sd": "always"
+    },
+    {
+      "path": [
+        "currency"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Currency"
+        }
+      ],
+      "description": "ISO 4217 currency code; may be an array for multicurrency accounts",
+      "sd": "always"
+    }
+  ],
+  "transaction_data_types": {
+    "urn:eudi:sca:payment:1": {
+      "schema_uri": "urn:eudi:sca:payment:1",
+      "claims": [
+        {
+          "path": [
+            "payload",
+            "amount"
+          ],
+          "visualisation": 1,
+          "display": [
+            {
+              "lang": "en-GB",
+              "label": "Amount",
+              "description": "Amount of the payment"
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "payee",
+            "name"
+          ],
+          "visualisation": 1,
+          "display": [
+            {
+              "lang": "en-GB",
+              "label": "Payee",
+              "description": "Recipient of the payment"
+            }
+          ]
+        }
+      ],
+      "ui_labels": {
+        "affirmative_action_label": [
+          {
+            "lang": "en",
+            "value": "Confirm Payment"
+          }
+        ],
+        "denial_action_label": [
+          {
+            "lang": "en",
+            "value": "Cancel Payment"
+          }
+        ]
+      }
+    },
+    "urn:eudi:sca:login_risk_transaction:1": {
+      "schema_uri": "urn:eudi:sca:login_risk_transaction:1",
+      "claims": [
+        {
+          "path": [
+            "payload",
+            "service"
+          ],
+          "visualisation": 2,
+          "display": [
+            {
+              "lang": "en-GB",
+              "label": "Service",
+              "description": "Service requesting confirmation"
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "action"
+          ],
+          "visualisation": 1,
+          "display": [
+            {
+              "lang": "en-GB",
+              "label": "Action",
+              "description": "Action to be confirmed"
+            }
+          ]
+        }
+      ],
+      "ui_labels": {
+        "affirmative_action_label": [
+          {
+            "lang": "en",
+            "value": "Confirm"
+          }
+        ],
+        "denial_action_label": [
+          {
+            "lang": "en",
+            "value": "Cancel"
+          }
+        ]
+      }
+    }
+  }
+}
