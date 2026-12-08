@@ -1,0 +1,7 @@
+# Schema metadata for gdc_sca_user: the gdc demo issuer's own sca-user type.
+# It extends the WE BUILD base type and adds the EC TS12 category and
+# transaction_data_types (CS-12 §7.2), which the wallet's SCA check reads.
+attestation_los: iso_18045_high
+binding_type: key
+version: "1.0"
+rulebook_uri: https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-sca-user
