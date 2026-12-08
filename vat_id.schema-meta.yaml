@@ -1,0 +1,32 @@
+# Schema metadata for vat_id (EUDI VAT ID Attestation, WE BUILD rb-vat-id)
+#
+# Neither field below is derivable from the rulebook, so the reasoning is
+# written down here rather than left to be excavated later:
+#
+#   attestation_los: rb-vat-id states no level of assurance. The attestation
+#   is issued by a tax administration acting as the authentic source, which
+#   puts it on the same footing as the other register-sourced credentials
+#   published here (PID, EHIC, Siros ID).
+#
+#   binding_type: the schema requires cnf, which is key binding - "key" is
+#   TS11's name for the category, cnf the claim that carries it. Note this
+#   credential is deliberately NOT device-bound: requirement EW-DM-12-038
+#   reads "Non device-bound by design", justified in section 7.1, so this
+#   means holder key binding and nothing stronger.
+#
+# Both values are written in TS11's own vocabulary (section 4.3.1:
+# attestationLoS is one of iso_18045_{high,moderate,enhanced-basic,basic},
+# bindingType one of claim|key|biometric|none). registry-cli also accepts
+# "high" and "cnf" and normalises them, but that mapping is legacy by its own
+# naming, and spelling the normative value here is what the file is read for.
+attestation_los: iso_18045_high
+binding_type: key
+
+# The rulebook's own version history. vat-id-sd-jwt.json carries no "version"
+# field, unlike the other WE BUILD schemas, so there is nothing to cross-check
+# this against.
+version: "0.8"
+
+# Maintained upstream by WE BUILD WP4; pointing at it rather than shipping a
+# local copy that would drift.
+rulebook_uri: https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-vat-id

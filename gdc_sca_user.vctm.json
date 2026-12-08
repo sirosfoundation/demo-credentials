@@ -1,0 +1,77 @@
+{
+  "vct": "https://sirosid-gdc-siros-issuer.fly.dev/credentials/sca/user/1.0",
+  "name": "SIROS gdc SCA-User",
+  "description": "SCA-User is a simple single-level attestation with only top-level attributes. It has a single mandatory attribute identifying the user at the Bank, plus one optional masked identifier.",
+  "extends": "https://webuildconsortium.eu/sca/sca-user/1.0",
+  "category": "urn:eu:europa:ec:eudi:sua:sca",
+  "display": [
+    {
+      "locale": "en",
+      "name": "SIROS gdc SCA-User"
+    }
+  ],
+  "claims": [
+    {
+      "path": [
+        "masked_psu_id"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Masked Psu Id"
+        }
+      ],
+      "description": "Masked identifier of the PSU (Payment Service User) of the credential in the bank",
+      "sd": "never"
+    }
+  ],
+  "transaction_data_types": {
+    "urn:eudi:sca:login_risk_transaction:1": {
+      "schema_uri": "urn:eudi:sca:login_risk_transaction:1",
+      "claims": [
+        {
+          "path": [
+            "payload",
+            "service"
+          ],
+          "visualisation": 2,
+          "display": [
+            {
+              "lang": "en-GB",
+              "label": "Service",
+              "description": "Service requesting confirmation"
+            }
+          ]
+        },
+        {
+          "path": [
+            "payload",
+            "action"
+          ],
+          "visualisation": 1,
+          "display": [
+            {
+              "lang": "en-GB",
+              "label": "Action",
+              "description": "Action to be confirmed"
+            }
+          ]
+        }
+      ],
+      "ui_labels": {
+        "affirmative_action_label": [
+          {
+            "lang": "en",
+            "value": "Confirm"
+          }
+        ],
+        "denial_action_label": [
+          {
+            "lang": "en",
+            "value": "Cancel"
+          }
+        ]
+      }
+    }
+  }
+}
